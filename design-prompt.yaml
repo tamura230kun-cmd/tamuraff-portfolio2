@@ -1,0 +1,278 @@
+# ============================================================
+# Design Prompt YAML — "AI-Era Dark Luxury" Theme
+# 抽象化されたデザイン仕様。文言・レイアウトに依存しない。
+# あらゆるサイトに流用可能なデザイントークン集。
+# ============================================================
+
+meta:
+  theme_name: ai_era_dark_luxury
+  mood:
+    - premium        # 高級感・洗練
+    - cinematic      # 映画的・没入感
+    - futuristic     # 未来志向・テック
+    - minimal        # 余白を活かしたすっきり感
+    - trustworthy    # 信頼感・安定感
+
+# ────────────────────────────────────────
+# COLOR PALETTE
+# ────────────────────────────────────────
+colors:
+  # 背景レイヤー（深さを持たせるため3段階）
+  background:
+    base:    "#0a0a0f"   # 最深部。ほぼ黒だが青みがかった暗さ
+    surface: "#12121a"   # カードの下地
+    card:    "#1a1a26"   # カード・パネルの表面
+
+  # アクセント（2色でグラデーションを形成）
+  accent:
+    primary:   "#7c6cff"  # バイオレット系パープル。メインの強調色
+    secondary: "#00d4ff"  # サイアン。グラデーションの終点色
+    gradient_direction: "135deg"
+    gradient: "linear-gradient(135deg, #7c6cff, #00d4ff)"
+
+  # テキスト
+  text:
+    primary: "#e8e8f0"   # ほぼ白。わずかに青みを帯びた明るいグレー
+    muted:   "#6b6b80"   # サブテキスト・説明文。落ち着いたグレーパープル
+
+  # ボーダー（ガラス感を演出する極薄白）
+  border:
+    default:  "rgba(255, 255, 255, 0.08)"
+    accent:   "rgba(124, 108, 255, 0.40)"
+    hover:    "rgba(124, 108, 255, 0.40)"
+
+  # グロー効果用（アクセント色の半透明）
+  glow:
+    primary:  "rgba(124, 108, 255, 0.18)"  # 背景の光芒
+    button:   "rgba(124, 108, 255, 0.35)"  # ボタン周囲の発光
+    hover:    "rgba(124, 108, 255, 0.50)"  # ホバー時の発光
+
+# ────────────────────────────────────────
+# TYPOGRAPHY
+# ────────────────────────────────────────
+typography:
+  font_stack: "'Segoe UI', system-ui, sans-serif"
+  # タイトル系
+  heading:
+    weight: 800
+    line_height: 1.15
+    letter_spacing: "-0.02em"    # タイトな文字間隔でモダン感
+    size_fluid: "clamp(2.4rem, 6vw, 4.2rem)"
+  # グラデーションテキスト（キービジュアルの強調語）
+  gradient_text:
+    technique: "background-clip: text + transparent fill"
+    gradient: "inherit from accent.gradient"
+  # サブテキスト
+  body:
+    size: "1rem"
+    line_height: 1.8
+    color: "text.muted"
+  # ラベル（セクション見出しの上に置く小さな補助テキスト）
+  label:
+    size: "0.75rem"
+    weight: 500
+    letter_spacing: "0.20em"
+    text_transform: "uppercase"
+    color: "accent.primary"
+  # バッジ・タグ
+  tag:
+    size: "0.70rem"
+    weight: 500
+
+# ────────────────────────────────────────
+# VISUAL EFFECTS
+# ────────────────────────────────────────
+effects:
+  # グラスモーフィズム（ナビゲーションバー・フローティング要素）
+  glassmorphism:
+    background: "rgba(10, 10, 15, 0.75)"
+    backdrop_filter: "blur(16px)"
+    border: "1px solid border.default"
+    use_cases:
+      - fixed navigation bar
+      - floating modal / tooltip
+      - sticky header
+
+  # ラジアルグロー（ヒーローセクションの背景光）
+  radial_glow:
+    description: "アクセント色の淡い放射状グラデーションをコンテンツの背後に敷く"
+    technique: "pseudo-element (::before) with radial-gradient"
+    size: "600px〜800px 程度の大きな円"
+    opacity: 0.18
+    position: "コンテンツの中央上部。-200px オフセットで自然な光芒に"
+
+  # カード hover リフト
+  card_hover:
+    transform: "translateY(-4px)"
+    box_shadow: "0 12px 40px rgba(0,0,0,0.50)"
+    transition: "0.25s ease"
+
+  # ボタングロー
+  button_glow:
+    box_shadow_default: "0 0 32px glow.button"
+    box_shadow_hover:   "0 0 48px glow.hover"
+    transform_hover:    "translateY(-2px)"
+
+  # パルスアニメーション（ライブ感・存在感）
+  pulse:
+    property: opacity
+    keyframes: "0%,100% → 1   /   50% → 0.3"
+    duration: "2s"
+    iteration: infinite
+    use_cases:
+      - status indicator dot in badge
+      - notification icon
+
+  # グラデーションライン区切り
+  gradient_divider:
+    technique: "height:1px, background: linear-gradient(90deg, transparent, border.default, transparent)"
+    purpose: "セクション間を切る。視覚的にうるさくない薄いライン"
+
+# ────────────────────────────────────────
+# COMPONENT TOKENS
+# ────────────────────────────────────────
+components:
+  # ナビゲーションバー
+  navbar:
+    position: fixed
+    blur: glassmorphism
+    padding: "18px 48px"
+    border_bottom: "1px solid border.default"
+    logo_accent: "accent.primary でロゴの一部を着色"
+    link_color_default: "text.muted"
+    link_color_hover: "text.primary"
+
+  # バッジ（ヒーロー上部の文脈ラベル）
+  badge:
+    shape: pill (border-radius: 999px)
+    padding: "6px 16px"
+    background: "rgba(accent.primary, 0.08)"
+    border: "1px solid rgba(accent.primary, 0.40)"
+    color: "accent.primary"
+    prefix_dot: pulsing ● indicator
+
+  # CTA ボタン
+  button_primary:
+    shape: pill
+    padding: "14px 36px"
+    background: "accent.gradient"
+    color: "#ffffff"
+    font_weight: 600
+    shadow: button_glow
+    hover: lift + stronger glow
+
+  button_secondary:
+    shape: pill
+    padding: "14px 36px"
+    background: transparent
+    border: "1px solid border.accent"
+    color: "text.primary"
+    hover: "border-color brighten + text.primary"
+
+  # カード
+  card:
+    background: "colors.card"
+    border: "1px solid border.default"
+    border_radius: "20px"
+    overflow: hidden
+    hover: card_hover
+    image_area:
+      background: "linear-gradient(135deg, surface, card)"
+      placeholder_icon_opacity: 0.4
+    body_padding: "20px 22px 22px"
+
+  # スタックカード（ツール・機能紹介）
+  stack_card:
+    background: "colors.card"
+    border: "1px solid border.default"
+    border_radius: "16px"
+    padding: "28px 24px"
+    hover_border: "border.hover"
+    hover_shadow: "0 0 24px rgba(accent.primary, 0.10)"
+    icon_size: "2rem"
+    icon_margin_bottom: "14px"
+
+  # タグ（カード内の技術スタック表示）
+  tag:
+    shape: pill
+    padding: "3px 10px"
+    background: "rgba(accent.primary, 0.15)"
+    border: "1px solid rgba(accent.primary, 0.30)"
+    color: "accent.primary"
+
+  # 数値ハイライト（実績・統計）
+  stat:
+    number_size: "2rem"
+    number_weight: 800
+    number_color: "accent.gradient (gradient text)"
+    label_size: "0.78rem"
+    label_color: "text.muted"
+
+# ────────────────────────────────────────
+# SPACING & RHYTHM
+# ────────────────────────────────────────
+spacing:
+  section_padding: "96px 48px"
+  section_max_width: "1100px"
+  section_margin: "0 auto"
+  card_gap: "16px"
+  stack_gap: "32px〜48px"
+  label_to_title_gap: "12px"
+  title_to_content_gap: "48px"
+
+# ────────────────────────────────────────
+# LAYOUT PRINCIPLES
+# ────────────────────────────────────────
+layout:
+  philosophy:
+    - "コンテンツに強弱をつける。均等並びは避ける"
+    - "余白を惜しまない。詰め込まない"
+    - "スクロールで情報を段階的に開示する"
+  grid_approach: "CSS Grid / 12カラムベースでカードサイズに変化をつける"
+  scroll_behavior: smooth
+  section_divider: gradient_divider
+
+# ────────────────────────────────────────
+# MOTION PHILOSOPHY
+# ────────────────────────────────────────
+motion:
+  principle: "subtle & purposeful — 動きは意味を持つときだけ使う"
+  default_transition: "0.20s〜0.25s ease"
+  hover_effects:
+    - card lift (translateY -4px)
+    - button lift (translateY -2px)
+    - glow intensify on button
+    - border color shift on stack card
+  ambient:
+    - pulse on status dot (continuous, slow)
+  avoid:
+    - 派手なページ遷移アニメーション
+    - 自動スクロールアニメーション
+    - 注意を奪うループアニメーション
+
+# ────────────────────────────────────────
+# USAGE INSTRUCTIONS (AI Prompt向け指示)
+# ────────────────────────────────────────
+ai_generation_instructions:
+  tone: |
+    ダークで洗練された「AIエラ・ラグジュアリー」の世界観。
+    黒に近い深いネイビーブラックを基調に、バイオレット〜シアンのグラデーションアクセントを使う。
+    グラスモーフィズムで奥行きを出し、ホバーでわずかに浮き上がるカードで
+    インタラクションの品質を高める。
+    派手さより「余白と静けさ」を優先し、コンテンツが際立つよう設計する。
+
+  do:
+    - "背景は #0a0a0f（青みかかった超深いダーク）を使う"
+    - "アクセントは必ず2色（パープル + シアン）のグラデーションにする"
+    - "カードのボーダーは rgba(255,255,255,0.08) の極薄白"
+    - "ナビゲーションは backdrop-filter blur でフロスト感を出す"
+    - "ヒーローの背景には必ずラジアルグロー（光芒）を入れる"
+    - "セクション間はグラデーションラインで区切る"
+    - "CTAボタンはグラデーション塗り + グロー shadow"
+
+  dont:
+    - "白背景や明るい背景は使わない"
+    - "原色のべた塗りアクセントにしない（必ずグラデーション）"
+    - "カードに強いドロップシャドウをかけない（hover時のみ）"
+    - "アニメーションを多用しない"
+    - "フォントサイズの差が小さい平坦なタイポグラフィにしない"
